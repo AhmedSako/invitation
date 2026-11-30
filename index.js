@@ -7,6 +7,8 @@ const cloudinary = require('cloudinary').v2;
 
 const app = express();
 app.disable('x-powered-by');
+
+app.use(express.static(require('path').join(__dirname, 'public')));
 app.use(express.json({ limit: '30kb' }));
 app.use('/api/', rateLimit({ windowMs: 60 * 1000, limit: 12, standardHeaders: true, legacyHeaders: false }));
 
